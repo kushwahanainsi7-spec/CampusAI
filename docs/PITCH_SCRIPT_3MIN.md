@@ -24,10 +24,10 @@
    *(Point to the Answer box, `PDF Page 15 | Printed Page 14`, response time, and **Source Passage Used**.)*  
    > "Watch this: CampusAI reads the official 157-page AICTE B.Tech AI & Data Science curriculum, gives the exact answer — **163 credits** — and shows the **exact PDF page, printed page, and paragraph** it copied from. You don't have to trust the AI blindly; you can verify it in two seconds."
 
-2. **Structured Curriculum Table (~20 sec):**  
-   Ask: *"What is the credit value for 1 hour of Practical (P) per week?"*  
-   *(Show the Markdown table extracted cleanly inside Source Passage Used.)*  
-   > "Even dense credit tables are preserved accurately — 1 hour of practical is 0.5 credit — right from Page 15."
+2. **Evaluation Rule (~20 sec):**  
+   Ask: *"What is the weightage of Internal Assessment and End Semester Exam for Theory Courses?"*  
+   *(Show `40% Internal / 60% End Semester Exam` and `PDF Page 21 | Printed Page 20` inside **Source Passage Used**.)*  
+   > "Even grading rules come straight out of the document — 40 percent internal assessment and 60 percent end-semester exam — with the exact page right underneath."
 
 3. **Safety / Refusal Demo (~25 sec):**  
    Ask: *"What is the annual tuition fee for B.Tech AI & DS students?"*  

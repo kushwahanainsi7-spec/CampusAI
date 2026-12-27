@@ -32,8 +32,7 @@
 - [x] Top 5 university sources content-verified (`5/5 HTTP 200`)
 - [x] Secret/exclude scan clean (`git ls-files` has zero `.venv`, booklets, backups, or secrets)
 
-## Not Done / Waiting on User
-- [ ] **Browser screenshots in `docs/screenshots`:** Chrome DevTools remote debugging was unavailable (`DevToolsActivePort` missing) — user can take 2 quick screenshots from `http://localhost:8501`
-- [ ] **Fresh-clone `setup.bat` / `run.bat` full install test:** Skipped to conserve quota/time (clean folder & `.venv` already exist)
-- [ ] **GitHub push:** `gh` CLI not installed; waiting for user confirmation of file list + GitHub repo URL (or create public repo `CampusAI` on github.com)
-- [ ] **Final manual score sign-off** (if desired) & **3-minute demo video recording**
+- **Not Done / Waiting on User:**
+  - [ ] **Real GitHub repo URL missing:** User left placeholder `PASTE_REPO_LINK_HERE`; waiting for real repo URL to push commit & verify on GitHub.
+  - [ ] **Fresh-clone `setup.bat` / `run.bat` test:** Blocked until pushed (or run after push).
+  - [ ] **Browser screenshots** (`docs/screenshots/`) & **3-minute demo video recording**.

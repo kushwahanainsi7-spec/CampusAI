@@ -3,32 +3,37 @@
 **Assignment:** Reducate.ai / Planto.ai — Assignment 1 (AI and Data Science Intern)  
 **Deadline:** Monday, 28 December 2026 (tonight / before 12 AM)  
 **Started:** 2026-12-27 15:37 IST  
-**Last Updated:** 2026-12-27 20:01 IST  
+**Last Updated:** 2026-12-27 20:13 IST  
 
 ## Work Sessions
-- **Session 1 (2026-12-27, 15:37–15:45 IST):** System check, approvals, confirmed proceeding with Assignment 1 screenshot.
-- **Session 2 (2026-12-27, 15:45–17:16 IST):** Installed CPU-only PyTorch & pinned packages in `.venv`, installed Ollama (`v0.40.26`), downloaded official 157-page AICTE PDF, cached `all-MiniLM-L6-v2`, built baseline (`500/100`) & experiment (`800/100`) FAISS indexes, wrote app/scripts/docs/Excel, pulled `qwen2.5:1.5b`, ran initial evals.
-- **Session 3 (2026-12-27, 17:54–18:40 IST):** Backed up old eval results (`results/backup_pre_memfix/`), fixed `scripts/run_eval.py` to track Ollama model runner (`llama-server.exe`) RSS + private memory and cross-check `ollama ps` (`100% GPU`), re-ran both 25-question evaluations cleanly, verified university Excel workbook (159 formulas, 0 errors), smoke-tested Streamlit startup.
-- **Session 4 (2026-12-27, 19:56–20:01 IST):** Preserved all user scoring (`results/baseline_results.csv` written by `score_tool.py`, 17/25 human-reviewed; never wrote to any CSV, never re-ran `run_eval.py`). Ran `recalc_metrics.py`, updated `README.md`, `results/failure_analysis.md`, `docs/ONE_PAGE_NOTE.md`, `docs/PITCH_SCRIPT_3MIN.md` with latest `100% GPU` RSS/VRAM/timing metrics and limitations (14 experiment chunks over 256-token limit, wrong-page citations, no claim chunk size sped up responses). Checked assignment booklet PDF (none in folder; only uploaded Assignment 1 image exists). Re-checked top 5 university URLs (`4/5 HTTP 200`, SRMIST `HTTP 403` to short UA). Tried live app query test — stopped honestly because Ollama is not currently running (`http://localhost:11434`). Updated `.gitignore` (excluding `.venv`, booklets, `results/backup_*/`, `results_before_*/`, `*_backup.csv`, `*_fixed.csv`), initialized Git, and committed locally (NOT pushed).
+- **Session 1–4:** Built full CampusAI app, AICTE 157-page PDF + FAISS indexes (`500/100` & `800/100`), frozen 25 questions, `100% GPU` eval reruns with `llama-server.exe` runner RSS + `ollama ps` VRAM tracking, 25-university Excel workbook (159 live formulas, 0 errors), hardened `.gitignore`, initialized local Git commit (`0724c95`).
+- **Session 5 (2026-12-27, 20:10–20:13 IST):** Started Ollama daemon (`ollama serve`) and Streamlit daemon (`http://localhost:8501`, `HTTP 200 ok`). Chrome DevTools remote debugging was unavailable so automated browser screenshot capture could not run; live RAG queries executed against the running Ollama daemon instead. Wrote `results/ai_assisted_review.csv` covering all 33 unscored rows (8 baseline + 25 experiment) — strictly separated from human review. Re-ran `recalc_metrics.py`, updated `README.md`, `results/failure_analysis.md`, `docs/ONE_PAGE_NOTE.md`, `docs/PITCH_SCRIPT_3MIN.md` showing **human-reviewed** and **AI-assisted** results separately. Verified **5/5** Top Five university homepages (`HTTP 200` + AI/CS/accreditation content confirmed). Checked secrets/exclusions cleanly.
 
-## Latest Verified Metrics (`100% GPU` Ollama Runs — DO NOT RE-RUN `run_eval.py`)
-- **Baseline (`c=500, o=100`, recommended):** `795` chunks, **`0`** over 256-token limit, **`5/5`** auto exact unanswerable refusals, avg **`6.980s`** (`ret=1.008s`, `gen=5.972s`), **Peak Combined RSS `1951.3 MB`** (`544.8` Py / `127.1` Ollama Srv / `1366.1` Runner `llama-server.exe`). Separate: Combined Private `4741.8 MB` (Runner `1971.7 MB`), `ollama ps` VRAM/Size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
-- **Experiment (`c=800, o=100`):** `471` chunks, **`14`** over 256-token limit (max `334`), **`4/5`** auto exact unanswerable refusals, avg **`6.619s`** (`ret=0.439s`, `gen=6.180s` — *do not claim chunk size caused faster responses*), **Peak Combined RSS `2197.1 MB`** (`548.3` Py / `131.3` Ollama Srv / `1644.6` Runner `llama-server.exe`). Separate: Combined Private `4812.4 MB` (Runner `2040.9 MB`), `ollama ps` VRAM/Size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
-- **Human Review Status (read-only verified):**
-  - `results/baseline_results.csv`: **17/25 human-reviewed** — Easy **`8.0/10`** (complete), Hard **`7/10` reviewed** (Q11–Q17; **Q18–Q20 pending**), Unanswerable **`0/5` reviewed** (**U01–U05 pending**). Overall accuracy & hallucination rate remain `pending human review`.
-  - `results/experiment_results.csv`: **`0/25` human-reviewed** (all 25 pending).
-  - `results/baseline_results_tab_backup.csv` & `results/backup_pre_memfix/` & `results_before_exp_rerun/`: kept untouched locally and excluded by `.gitignore`.
+## Human-Reviewed vs. AI-Assisted Scores (Strictly Separate)
+- **Baseline (`c=500, o=100`, `100% GPU`, `795` chunks, `0` over limit, `5/5` exact refusals, `6.980s` avg, `1951.3 MB` peak RSS, `1112.2 MB` VRAM):**
+  - Human-reviewed (`results/baseline_results.csv`, **17/25**): **`11.5/17` (`67.6%`)**, `hal = 6/17` (`Easy 8.0/10`, `Hard 3.5/7` on Q11–Q17; Q18–Q20 & U01–U05 pending).
+  - AI-assisted unscored (`results/ai_assisted_review.csv`, **8/25**, NOT human): **`6.0/8` (`75.0%`)**, `hal = 1/8` (`Hard Q18–Q20: 1.0/3`, `Unanswerable U01–U05: 5.0/5`).
+- **Experiment (`c=800, o=100`, `100% GPU`, `471` chunks, `14` over limit, `4/5` exact refusals, `6.619s` avg, `2197.1 MB` peak RSS, `1112.2 MB` VRAM):**
+  - Human-reviewed (`results/experiment_results.csv`, **0/25**): `pending human review`.
+  - AI-assisted unscored (`results/ai_assisted_review.csv`, **25/25**, NOT human): **`14.0/25` (`56.0%`)**, `hal = 6/25` (`Easy 7.0/10`, `Hard 2.5/10`, `Unanswerable 4.5/5`).
+
+## Verified Top Five University Sources (2026-12-27, Content Check)
+- **5/5 HTTP 200** with AI/CS/accreditation terms confirmed on each homepage:
+  1. IIIT Hyderabad (`https://www.iiit.ac.in`) — 3/6 keyword hits (`artificial intelligence`, `research`, `iiit`)
+  2. BITS Pilani (`https://www.bits-pilani.ac.in`) — 6/6 (`wilp`, `practice school`, `computer science`, `pilani`, `research`, `nirf`)
+  3. IIIT Bangalore (`https://www.iiitb.ac.in`) — 5/6 (`data science`, `artificial intelligence`, `m.tech`, `b.tech`, `bangalore`)
+  4. SRMIST Chennai (`https://www.srmist.edu.in`) — 5/6 (`artificial intelligence`, `naac`, `nirf`, `engineering`, `research`)
+  5. VIT Vellore (`https://vit.ac.in`) — 6/6 (`artificial intelligence`, `data science`, `naac`, `nirf`, `b.tech`, `vellore`)
 
 ## Done
-- [x] `recalc_metrics.py` run cleanly without modifying any CSV (`results/comparison_metrics.json`, `results/comparison_summary.md`)
-- [x] `README.md`, `results/failure_analysis.md`, `docs/ONE_PAGE_NOTE.md`, `docs/PITCH_SCRIPT_3MIN.md` updated with latest `100% GPU` RSS/VRAM/timing metrics, 14-chunk token overflow, and wrong-page citation limitations
-- [x] Checked assignment booklet PDF: **none exists** in workspace (only `data/AICTE_CS_AIDS_Model_Curriculum.pdf` + uploaded Assignment 1 image, which has no "For Everyone" section)
-- [x] Top 5 university URLs live re-checked: **4/5 HTTP 200** (IIIT Hyderabad, BITS Pilani, IIIT Bangalore, VIT Vellore); SRMIST returned HTTP 403 to short UA (earlier returned HTTP 200 with full Chrome UA)
-- [x] `.gitignore` hardened, `git init` completed, clean local commit created (excluding `.venv`, booklets, backups, temp indexes) — **NOT pushed**
+- [x] Ollama (`ollama serve`) + Streamlit (`http://localhost:8501`) running live
+- [x] `results/ai_assisted_review.csv` created (33 unscored rows, clearly marked AI-assisted)
+- [x] `recalc_metrics.py` re-run & all 4 docs updated (separate human vs AI-assisted)
+- [x] Top 5 university sources content-verified (`5/5 HTTP 200`)
+- [x] Secret/exclude scan clean (`git ls-files` has zero `.venv`, booklets, backups, or secrets)
 
-## Not Done (Manual / Pending)
-- [ ] **Finish human scoring:** Complete remaining 8 rows in `results/baseline_results.csv` (Q18–Q20, U01–U05) and 25 rows in `results/experiment_results.csv`, then run `.venv\Scripts\python.exe scripts\recalc_metrics.py`
-- [ ] **Live app test (answerable cited + not-found):** Blocked here because Ollama was not running at `http://localhost:11434`; start Ollama and test in `run.bat`
-- [ ] **Fresh-clone `setup.bat` / `run.bat` test:** Skipped to conserve quota (partial copy + `.venv` creation succeeded earlier)
-- [ ] **Record 3-minute pitch video** (`docs/PITCH_SCRIPT_3MIN.md`) & update final time spent in `docs/ONE_PAGE_NOTE.md`
-- [ ] **Push to GitHub:** Ask/confirm repo URL before pushing
+## Not Done / Waiting on User
+- [ ] **Browser screenshots in `docs/screenshots`:** Chrome DevTools remote debugging was unavailable (`DevToolsActivePort` missing) — user can take 2 quick screenshots from `http://localhost:8501`
+- [ ] **Fresh-clone `setup.bat` / `run.bat` full install test:** Skipped to conserve quota/time (clean folder & `.venv` already exist)
+- [ ] **GitHub push:** `gh` CLI not installed; waiting for user confirmation of file list + GitHub repo URL (or create public repo `CampusAI` on github.com)
+- [ ] **Final manual score sign-off** (if desired) & **3-minute demo video recording**

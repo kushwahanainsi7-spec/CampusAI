@@ -37,7 +37,7 @@
 ## [1:55 – 2:30] Honest Measurement & Business Value
 *(Flash your `results/comparison_summary.md` table for 10–15 seconds.)*
 
-> "I didn't just build a demo — I tested it honestly on **25 questions**: 10 easy, 10 hard, and 5 unanswerable traps. Baseline chunking (`500/100`) kept all **795 chunks** within the embedding limit, hit **5 out of 5 exact refusals** on unanswerable traps, scored **8 out of 10 on easy questions** in human review, averaged **7.0 seconds per answer** (`100% GPU`), and used about **1.95 GB peak RSS memory** including the model runner. When I tested larger `800`-character chunks, **14 chunks exceeded the token limit**, peak RSS rose to **2.20 GB**, and exact refusals slipped to 4 out of 5 — so I kept the baseline and documented every real failure, including wrong-page citations and the next fixes."
+> "I didn't just build a demo — I tested it honestly on **25 questions**: 10 easy, 10 hard, and 5 unanswerable traps. Baseline chunking (`500/100`) kept all **795 chunks** within the embedding limit, hit **5 out of 5 exact refusals** on unanswerable traps, scored **8 out of 10 on easy questions** and **11.5/17 (67.6%)** overall in my human review so far (with remaining rows separately checked in an AI-assisted review), averaged **7.0 seconds per answer** (`100% GPU`), and used about **1.95 GB peak RSS memory** including the model runner. When I tested larger `800`-character chunks, **14 chunks exceeded the token limit**, peak RSS rose to **2.20 GB**, and exact refusals slipped to 4 out of 5 — so I kept the baseline and documented every real failure, including wrong-page citations and the next fixes."
 
 ## [2:30 – 3:00] Close & Next Step
 *(Return to CampusAI screen.)*

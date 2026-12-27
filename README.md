@@ -98,9 +98,11 @@ Raw outputs, comparison summaries, and failure analysis are saved in `results/`:
 ### Key Measured Results (Before vs. After — Latest `100% GPU` Runs)
 - **Baseline (`c=500, o=100`, recommended):** `795` chunks (**`0`** over 256-token limit), **5/5** auto exact unanswerable refusals, avg **`6.980s`** (`ret=1.008s`, `gen=5.972s`), **Peak Combined RSS `1951.3 MB`** (`Python 544.8` / `Ollama Srv 127.1` / `Runner llama-server.exe 1366.1 MB`). Separate metrics: Combined Private `4741.8 MB`, `ollama ps` VRAM/size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
 - **Experiment (`c=800, o=100`):** `471` chunks (**`14` chunks exceeded the 256-token embedding limit**, max `334` tokens), **4/5** auto exact unanswerable refusals, avg **`6.619s`** (`ret=0.439s`, `gen=6.180s` — *do not attribute total time difference to chunk size; generation was slightly slower*), **Peak Combined RSS `2197.1 MB`** (`Python 548.3` / `Ollama Srv 131.3` / `Runner llama-server.exe 1644.6 MB`). Separate metrics: Combined Private `4812.4 MB`, `ollama ps` VRAM/size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
-- **Human Review Status:**
-  - `results/baseline_results.csv`: **17/25 human-reviewed** — Easy **`8.0/10`**, Hard **`7/10` reviewed** (Q11–Q17; Q18–Q20 pending), Unanswerable **`0/5` reviewed** (U01–U05 pending). Overall accuracy & hallucination rate remain `pending human review`.
-  - `results/experiment_results.csv`: **`0/25` human-reviewed** (`pending human review`).
+- **Human-Reviewed vs. AI-Assisted Status (reported separately — never mixed):**
+  - **`results/baseline_results.csv` — Human-reviewed (`17/25`):** **`11.5/17` (`67.6%`)**, `hallucination = 6/17` (Easy **`8.0/10`**, Hard `3.5/7` on Q11–Q17; Q18–Q20 & U01–U05 pending).
+  - **`results/ai_assisted_review.csv` — AI-assisted on unscored baseline rows (`8/25`, NOT human-reviewed):** **`6.0/8` (`75.0%`)**, `hallucination = 1/8` (Hard Q18–Q20: `1.0/3`, Unanswerable U01–U05: `5.0/5`).
+  - **`results/experiment_results.csv` — Human-reviewed (`0/25`):** `pending human review`.
+  - **`results/ai_assisted_review.csv` — AI-assisted on unscored experiment rows (`25/25`, NOT human-reviewed):** **`14.0/25` (`56.0%`)**, `hallucination = 6/25` (Easy `7.0/10`, Hard `2.5/10`, Unanswerable `4.5/5`).
 - **Known Limitations:** (1) **14 experiment chunks** exceeded `all-MiniLM-L6-v2`'s 256-token limit; (2) **wrong-page citations** can occur when the cited Rank #1 chunk is not the exact target page (e.g., Q09, Q16, Q17, Q18); (3) `qwen2.5:1.5b` occasionally misreads dense table numbers even on the right page. Full evidence in [`results/failure_analysis.md`](results/failure_analysis.md).
 
 ---

@@ -22,7 +22,9 @@
 - **Reproducible Evaluation (Latest `100% GPU` Runs):** Exact before/after results are in `results/comparison_summary.md` and `results/failure_analysis.md`:
   - **Baseline (`c=500, o=100`, recommended):** `795` chunks, `0` over limit, **5/5** auto exact refusals, avg **`6.980s`** (`ret=1.008s`, `gen=5.972s`), **Peak Combined RSS `1951.3 MB`** (`544.8` Py / `127.1` Ollama Srv / `1366.1` Runner). Separate: Private `4741.8 MB`, `ollama ps` VRAM/size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
   - **Experiment (`c=800, o=100`):** `471` chunks, **`14` over 256-token limit**, **4/5** auto exact refusals, avg **`6.619s`** (`ret=0.439s`, `gen=6.180s`; generation was slightly slower, so do not claim chunk size sped up responses), **Peak Combined RSS `2197.1 MB`** (`548.3` Py / `131.3` Ollama Srv / `1644.6` Runner). Separate: Private `4812.4 MB`, `ollama ps` VRAM/size **`1112.2 / 1112.2 MB` (`100% GPU`)**.
-  - **Human Review Status:** Baseline CSV has **17/25 human-reviewed** (Easy `8.0/10`, Hard `7/10` reviewed, Unanswerable `0/5` reviewed); Experiment CSV has **`0/25` human-reviewed**. Overall accuracy & hallucination rate remain `pending human review`.
+  - **Human-Reviewed vs. AI-Assisted (separate):**
+    - Baseline human-reviewed (`17/25`): **`11.5/17` (`67.6%`)**, `hal = 6/17` (`Easy 8.0/10`, `Hard 3.5/7`); AI-assisted unscored (`8/25`, `results/ai_assisted_review.csv`, NOT human): **`6.0/8` (`75.0%`)**, `hal = 1/8`.
+    - Experiment human-reviewed (`0/25`): `pending`; AI-assisted unscored (`25/25`, NOT human): **`14.0/25` (`56.0%`)**, `hal = 6/25`.
 - **Key Verdict:** Keep baseline (`c=500, o=100`) — zero token truncation, lower RSS memory, slightly faster generation, and `5/5` exact unanswerable refusals. See `results/failure_analysis.md` for the 3 worst failure modes and concrete fixes.
 
 ## 3. Time Spent Breakdown

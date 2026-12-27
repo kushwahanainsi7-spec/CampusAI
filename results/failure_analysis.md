@@ -5,10 +5,11 @@
 **Model:** `qwen2.5:1.5b` (Ollama local, `temperature=0`, `seed=42`, `num_ctx=4096`, `top_k=5`)  
 **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` (384-dim CPU, `max_seq_length=256`)
 
-> **Transparency Note on Scoring Status (Updated 2026-12-27 20:00 IST):**  
-> - `results/baseline_results.csv` (latest, written by `score_tool.py`): **17/25 human-reviewed** — Easy **`8.0/10`**, Hard **`7/10` reviewed** (Q11–Q17; Q18–Q20 pending), Unanswerable **`0/5` reviewed** (U01–U05 pending). Overall accuracy & hallucination frequency remain **`pending human review`**.  
-> - `results/experiment_results.csv`: **`0/25` human-reviewed** (`pending human review`).  
-> - Do not run `recalc_metrics.py` without preserving those CSVs; once you finish reviewing the remaining rows, rerun `.venv\Scripts\python.exe scripts\recalc_metrics.py`.
+> **Transparency Note on Scoring Status (Updated 2026-12-27 20:12 IST):**  
+> - **Human-reviewed only — `results/baseline_results.csv` (`17/25`):** **`11.5/17` (`67.6%`)**, `hal = 6/17` (Easy **`8.0/10`**, Hard `3.5/7` on Q11–Q17; Q18–Q20 & U01–U05 pending).  
+> - **AI-assisted only (NOT human-reviewed) — `results/ai_assisted_review.csv`:** Baseline unscored (`8/25`): **`6.0/8` (`75.0%`)**, `hal = 1/8` (`Hard Q18–Q20: 1.0/3`, `Unanswerable U01–U05: 5.0/5`). Experiment unscored (`25/25`): **`14.0/25` (`56.0%`)**, `hal = 6/25`.  
+> - **Human-reviewed only — `results/experiment_results.csv` (`0/25`):** `pending human review`.  
+> - Official CSVs are never overwritten by AI; rerun `.venv\Scripts\python.exe scripts\recalc_metrics.py` after finishing manual scoring.
 
 ---
 

@@ -16,10 +16,10 @@ if errorlevel 1 (
 )
 
 if not exist ".venv\Scripts\python.exe" (
-    echo [1/5] Creating virtual environment (.venv)...
+    echo [1/5] Creating virtual environment .venv ...
     python -m venv .venv
 ) else (
-    echo [1/5] Virtual environment (.venv) already exists.
+    echo [1/5] Virtual environment .venv already exists.
 )
 
 echo [2/5] Upgrading pip and installing CPU-only PyTorch...
@@ -50,7 +50,7 @@ if "%OLLAMA_CMD%"=="" (
 
 echo.
 if exist "data\AICTE_CS_AIDS_Model_Curriculum.pdf" (
-    echo Building baseline FAISS index (chunk=500, overlap=100)...
+    echo Building baseline FAISS index chunk=500 overlap=100...
     ".venv\Scripts\python.exe" scripts\build_index.py --chunk-size 500 --chunk-overlap 100
 ) else (
     echo [NOTE] PDF missing in data\. Place AICTE_CS_AIDS_Model_Curriculum.pdf in data\ before running.

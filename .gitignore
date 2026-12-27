@@ -1,0 +1,53 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local model caches & Ollama weights
+*.gguf
+*.bin
+*.safetensors
+.cache/
+huggingface/
+
+# Streamlit local secrets/config
+.streamlit/secrets.toml
+
+# Environment variables, API keys & credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+id_rsa*
+*credentials*.json
+*secret*.json
+
+# Assignment booklet, private docs & local demo videos (do not commit)
+*booklet*
+*assignment*.pdf
+*.mp4
+*.mkv
+*.mov
+private/
+
+# Backups & temporary files
+results/backup_*/
+results_before_*/
+results/*_backup.csv
+results/*_fixed.csv
+*.tmp
+~$*.xlsx
+*.log
+.DS_Store
+Thumbs.db
+
+# Rebuilt FAISS indexes (re-created automatically by app.py / setup.bat)
+data/index_*/
+data/extracted_pages.jsonl
